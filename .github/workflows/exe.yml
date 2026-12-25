@@ -9,8 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.11.1' }
-      - run: unzip -q CraftConverterMultiplataforma.zip
-        shell: bash
+      - run: 7z x CraftConverterMultiplataforma.zip
       - run: gradle :composeApp:packageExe
         working-directory: CraftConverterKMP
       - uses: actions/upload-artifact@v4
